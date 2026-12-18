@@ -1,0 +1,170 @@
+[
+  {
+    "hotel": "City Hotel",
+    "m": 1,
+    "previstas": 1364,
+    "realizadas": 926,
+    "noches": 2289
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 1,
+    "previstas": 884,
+    "realizadas": 765,
+    "noches": 1946
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 2,
+    "previstas": 2371,
+    "realizadas": 1441,
+    "noches": 3875
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 2,
+    "previstas": 1520,
+    "realizadas": 1113,
+    "noches": 3176
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 3,
+    "previstas": 3046,
+    "realizadas": 1938,
+    "noches": 5871
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 3,
+    "previstas": 1778,
+    "realizadas": 1409,
+    "noches": 4409
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 4,
+    "previstas": 3561,
+    "realizadas": 2022,
+    "noches": 5797
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 4,
+    "previstas": 1867,
+    "realizadas": 1345,
+    "noches": 4736
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 5,
+    "previstas": 3676,
+    "realizadas": 2240,
+    "noches": 6271
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 5,
+    "previstas": 1802,
+    "realizadas": 1323,
+    "noches": 5376
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 6,
+    "previstas": 3923,
+    "realizadas": 2203,
+    "noches": 5861
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 6,
+    "previstas": 1369,
+    "realizadas": 993,
+    "noches": 5546
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 7,
+    "previstas": 3131,
+    "realizadas": 2088,
+    "noches": 6628
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 7,
+    "previstas": 1441,
+    "realizadas": 985,
+    "noches": 5340
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 8,
+    "previstas": 3378,
+    "realizadas": 2131,
+    "noches": 6823
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 8,
+    "previstas": 1685,
+    "realizadas": 1107,
+    "noches": 5674
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 9,
+    "previstas": 3871,
+    "realizadas": 2304,
+    "noches": 6481
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 9,
+    "previstas": 1523,
+    "realizadas": 1068,
+    "noches": 5432
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 10,
+    "previstas": 4219,
+    "realizadas": 2272,
+    "noches": 6507
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 10,
+    "previstas": 1984,
+    "realizadas": 1417,
+    "noches": 5289
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 11,
+    "previstas": 3122,
+    "realizadas": 1762,
+    "noches": 5144
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 11,
+    "previstas": 1332,
+    "realizadas": 1056,
+    "noches": 3713
+  },
+  {
+    "hotel": "City Hotel",
+    "m": 12,
+    "previstas": 2478,
+    "realizadas": 1406,
+    "noches": 4275
+  },
+  {
+    "hotel": "Resort Hotel",
+    "m": 12,
+    "previstas": 1382,
+    "realizadas": 1056,
+    "noches": 3339
+  }
+]

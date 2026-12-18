@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto vale realmente una reserva hotelera? · PEC 3</title>
+<meta name="description" content="Un recorrido interactivo por las reservas de dos hoteles portugueses en 2016, desde la tarifa hasta la estancia realizada.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/styles.css"><link rel="preload" href="assets/vendor/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/vendor/d3.v7.9.0.min.js"></script><script type="module" src="js/intro.js"></script><script type="module" src="js/main.js"></script></head>
+<body><a class="skip" href="#contexto">Saltar al análisis</a>
+<header id="inicio"><div class="mast wrap"><div><strong>Universitat Oberta de Catalunya</strong><small>Máster Universitario en Ciencia de Datos</small></div><div>Visualización de Datos — PEC 3<small>Martín Baladrón Fernández · Curso académico 2026–2027</small></div></div>
+<div class="cover"><img src="assets/images/costa.svg" alt="Ilustración conceptual de un hotel junto al Atlántico al anochecer.">
+<div class="wrap"><div class="intro"><div class="kicker">Portugal &nbsp; / &nbsp; 2016 &nbsp; · &nbsp; Análisis hotelero</div>
+<h1>¿Cuánto vale <em>realmente</em> una reserva hotelera?</h1>
+<p>Clientes, precios y riesgo: una perspectiva integral del Revenue Management.</p>
+<p class="question">¿Qué pesa más, el precio de la noche o quién acaba alojándose?</p>
+<a class="cta" href="#contexto">Comenzar la historia <span aria-hidden="true">↓</span></a></div></div></div></header>
+<nav aria-label="Capítulos"><div class="wrap"><a class="home" href="#inicio" aria-label="Volver a la portada">↑</a>
+<button id="menu" aria-expanded="false" aria-controls="indice">Capítulos ☰</button>
+<div id="indice"><a href="#contexto">01 Contexto</a><a href="#perfiles">02 Perfiles</a><a href="#temporada">03 Temporada</a><a href="#antelacion">04 Antelación</a><a href="#estados">05 Riesgo</a><a href="#valor">06 Valor</a></div>
+<a href="#metodo">Método y fuentes</a></div><progress aria-label="Progreso de lectura" max="1" value="0"></progress></nav>
+<main><div id="status" role="status">Cargando las tablas agregadas…</div>
+<noscript>Activa JavaScript para consultar las visualizaciones y los datos.</noscript>
+<section id="contexto" tabindex="-1" class="wrap"><div class="kicker">01 / Contexto</div>
+<h2>Dos hoteles, una pregunta.</h2>
+<div class="grid"><article><p class="lead">Si tuvieras que elegir entre una reserva cara y varias más modestas, ¿en qué cifra te fijarías?</p>
+<p>Seguimos <strong>119.390 reservas</strong> de dos establecimientos portugueses. El City Hotel está en Lisboa. El Resort Hotel se encuentra en el Algarve. Los registros abarcan de julio de 2015 a agosto de 2017.</p>
+<p>Para observar un ciclo completo de precios y demanda elegimos <strong>2016</strong>, el único año con los doce meses de llegada. Contamos las reservas una vez, tanto si terminan en estancia como si se cancelan o el viajero no se presenta.</p>
+<p class="next">De las 35.428 estancias comparables, ¿qué perfil genera más ingresos?</p></article>
+<figure id="poblacion"></figure></div></section>
+<section id="perfiles" class="wrap"><div class="kicker">02 / Perfiles de viajeros</div><h2>¿Quién genera más ingresos?</h2>
+<div class="grid"><article><p class="lead">Una tarifa alta llama la atención. El volumen de estancias puede cambiar la respuesta.</p>
+<p>Para estimar el alojamiento multiplicamos la tarifa diaria de cada reserva por sus noches, solo cuando acaba en estancia. Sumamos esos importes y los dividimos por el número de estancias para obtener la media.</p>
+<p aria-live="polite" id="lectura2"></p><p>Distinguimos cuatro composiciones. Los tres primeros perfiles no incluyen menores. Dos adultos pueden ser compañeros de trabajo y la presencia de niños o bebés no acredita parentesco.</p>
+<p class="next">¿Pagan más por noche o se quedan más tiempo?</p></article>
+<figure id="barras"></figure></div></section>
+<section id="temporada" class="wrap"><div class="kicker">03 / Precio y temporada</div><h2>El precio de una noche</h2>
+<div class="grid"><article><p class="lead">En el conjunto de los hoteles, los adultos con menores pagan una tarifa diaria media más alta que dos adultos, aunque su estancia media es algo más corta.</p>
+<div id="adrResumen"></div>
+<p>La tarifa diaria media se conoce como <abbr title="Average Daily Rate">ADR</abbr>. Las medias de tarifa y duración describen dos facetas distintas. Multiplicarlas entre sí no da, en general, el ingreso medio de las reservas.</p>
+<h3>El mismo perfil en agosto</h3><div id="agosto"></div>
+<p>En el Resort del Algarve, agosto marcó dos máximos para los adultos con menores. Fue el mes con más estancias de este perfil (225) y con el mayor ingreso medio por estancia (1.075,65 €). ¿Qué pasa si contamos a todos los viajeros del hotel?</p>
+</article>
+<figure id="meses"></figure></div>
+<div id="alternativa" class="extra"></div><p class="next">Mucho antes de agosto ya hay clientes que han reservado. ¿Cuándo empiezan a aparecer?</p></section>
+<section id="antelacion" class="wrap"><div class="kicker">04 / Planificación comercial</div><h2>Anticiparse al cliente</h2>
+<div class="grid"><article><p class="lead">Los perfiles con mayor ingreso por estancia no siempre reservan antes.</p>
+<p>En los dos hoteles juntos, la mitad de las reservas de dos adultos se registra con al menos <strong>82 días</strong> de antelación. La mediana baja a 72 días con tres o más adultos, 56 con menores y 26 con un adulto.</p>
+<h3>Una ventana comercial</h3><p id="cuartil"></p>
+<p>El precio pudo cambiar después de reservar. ¿Cómo varió el importe final según la antelación?</p>
+</article><figure id="curvas"></figure></div><div class="extra" id="precios"></div><p class="next">¿Podemos contar esas reservas anticipadas como ingresos asegurados?</p>
+</section>
+<section id="estados" class="wrap"><div class="kicker">05 / Riesgo y materialización</div><h2>Reservar no es llegar</h2>
+<div class="grid"><article><p class="lead">¿Qué reservas se cancelaron con más frecuencia?</p>
+<p aria-live="polite" id="lectura5"></p>
+<p>Una reserva temprana también deja más tiempo para cambiar de planes. Pueden variar los segmentos comerciales y el hotel. Esta asociación no demuestra que anticiparse provoque cancelaciones.</p>
+<p>Separamos la cancelación explícita de la ausencia sin presentación, o <i>No-Show</i>. Desconocemos las penalizaciones, los anticipos retenidos y si se volvió a ocupar la habitación.</p>
+<p class="next">Si solo parte de las reservas acaba en estancia, ¿cambia el perfil que encabeza la comparación?</p></article><figure id="apiladas"></figure></div>
+<div id="destino" class="extra"></div></section>
+<section id="valor" class="wrap"><div class="kicker">06 / La medida del valor</div><h2>¿Cuánto vale realmente una reserva?</h2>
+<div class="grid"><article><p class="lead">Imagina que recibes diez reservas. Ocho acaban en estancia y esas ocho generan 4.000 € en alojamiento.</p>
+<p>¿Cuánto ingresaste por cada estancia? Al dividir 4.000 € entre las ocho que se realizaron, salen <strong>500 € por estancia</strong>.</p>
+<p>¿Y cuánto aportó, de media, cada reserva que recibiste? Si cuentas las diez, incluidas las dos que no llegaron, salen <strong>400 € por reserva</strong>.</p>
+<p class="note">Ejemplo ilustrativo. Solo contamos el alojamiento de quienes se hospedaron. No sabemos si las demás reservas dejaron algún cobro.</p>
+<h3>¿Qué ocurrió en 2016?</h3>
+<div aria-live="polite" id="lectura6"></div>
+</article><figure id="pendientes"></figure></div>
+<div class="grid sub"><article><h3>¿Por qué cambia el resultado al separar los hoteles?</h3>
+<p>En Lisboa, una estancia de tres o más adultos generó 458,10 € de media, frente a 431,93 € con menores. En el Algarve también generó más, 679,71 € frente a 629,57 €.</p>
+<p>Entonces, ¿cómo pueden quedar por delante los adultos con menores al juntar los hoteles?</p>
+<p>En el Algarve las estancias de ambos perfiles generaron más ingresos. Y allí se concentraron casi <strong>cuatro de cada diez</strong> estancias con menores, frente a <strong>dos de cada diez</strong> de tres o más adultos. Por eso el hotel de mayor importe pesa más en la media del primer grupo.</p>
+<p>Para interpretar el resultado conjunto importan dos cosas distintas. En qué hotel se alojó cada grupo y cuántas de sus reservas acabaron en estancia.</p></article><figure id="mezcla"></figure></div>
+<div class="extra" id="ranking"></div><div class="extra" id="sensibilidad"></div>
+</section>
+<div class="final"><div class="wrap"><div class="kicker">Para la dirección hotelera</div><h2>¿Qué perfil aporta más al hotel?</h2>
+<p>En los dos hoteles juntos, los adultos con menores aportaron más por estancia. Tres o más adultos aportaron más por reserva recibida. Y dos adultos generaron el mayor ingreso total porque se alojaron muchas más veces.</p>
+<p>Antes de orientar una campaña, compara en cada hotel cuánto aporta cada estancia, cuántas reservas se cumplen y cuántas estancias aporta cada perfil.</p>
+<a href="#metodo">Cómo se han calculado las cifras ↓</a></div></div>
+<section class="wrap" id="metodo"><div class="kicker">Notas de investigación</div><h2>Método y fuentes</h2>
+<details open><summary>Datos, cobertura y perfiles</summary><p>Los registros proceden de los sistemas de gestión de dos hoteles portugueses descritos por Antonio, de Almeida y Nunes. Cada fila representa una reserva, sin identificador único. Se usa el año de llegada prevista. Solo 2016 está completo, por lo que 2015 y 2017 se contrastaron en meses equivalentes. Las cohortes por fecha de contratación están truncadas por esta selección.</p>
+<p>Se separan uno, dos y tres o más adultos sin menores, y adultos con niños o bebés. Para los tres estados se exige composición conocida con adultos, noches positivas y ADR superior a cero e inferior a 1.000 €. <a href="#contexto">Ver exclusiones</a>. Los indicadores económicos principales se calculan sobre la población comparable. Los 394 Check-Out sin noches de la población bruta carecen de importe estimable fiable.</p></details>
+<details><summary>Tarifas, noches y denominadores</summary><p>El ADR es la tarifa diaria media de alojamiento por reserva. Para cada Check-Out se estima ADR × noches, sin multiplicar por personas. Se suman los importes individuales. La media por estancia divide el total por los Check-Out. El ingreso materializado por registro lo divide por todas las reservas comparables. El total es la suma sin división.</p>
+<p>Cancelaciones y No-Show aportan cero exclusivamente al alojamiento mediante estancia. Ningún indicador mide facturación contable, rentabilidad, beneficio o pérdida efectiva. Las tasas describen grupos históricos, sin predecir la llegada de una persona.</p>
+<p>El reparto semanal de noches discrepa del calendario sábado–domingo en 59.722 de las 119.390 filas. Usamos la suma. En 75.139 de los 75.166 Check-Out, llegada más duración coincide con la fecha del último estado. Es una comprobación interna. Se ensaya excluir los 12 desfases del conjunto comparable de 2016.</p></details>
+<details><summary>Calendario, coincidencias y límites</summary><p>La fecha de reserva se infiere restando la antelación a la llegada. Las curvas cuentan altas acumuladas según su estado final, sin reconstruir el inventario activo. En 2016 constan 8.677 reservas con cambios. No se observa la trayectoria de precios ofertados.</p>
+<p>Se conservan los grupos numerosos y los registros coincidentes. Hay 31.994 filas posteriores a la primera con idénticos valores en los 32 campos. Pueden ser reservas distintas. Se probó mantener una fila por combinación, incluir ADR cero, excluir grupos numerosos o desfases y variar la medida de demanda. <a href="#sensibilidad">Comparar escenarios</a>.</p>
+<p>El segmento, las habitaciones disponibles y la duración pueden alterar las comparaciones. Las series mensuales interrumpen celdas con menos de 30 registros o 15 estancias. Los resultados no permiten atribuir causalidad ni generalizar a otros hoteles.</p></details>
+<details><summary>Las tres hipótesis de partida</summary><p><b>H1 · Confirmada con matices.</b> Se esperaba más ingreso por estancia con menores que con dos adultos o uno. Se observa esa diferencia, aunque la duración media con menores no supera a la de dos adultos.</p>
+<p><b>H2 · Contradicha en gran medida.</b> Se esperaba mayor cancelación en agencias en línea y con menor antelación. En el conjunto original de 2015–2017, Online TA registra 35,67 % frente al 36,35 % del resto. El resultado depende del comparador y las coincidencias. En los extremos se cancela más con mayor antelación. Esta comprobación original tiene una población distinta de la escena 5.</p>
+<p><b>H3 · Parcialmente confirmada.</b> Para los tres meses con más reservas previstas por hotel de 2016, antes del filtro económico, City promedia 134,28 días y Resort 106,50. Solo Resort entra en los 90–120 días esperados. Ambos superan su temporada baja, pero al clasificar por estancias el orden alta–baja se invierte en Resort.</p></details>
+<details><summary>Tablas agregadas de la publicación · JSON</summary><ul id="descargas"></ul></details>
+<h3>Referencias</h3><p>Antonio, N., de Almeida, A. y Nunes, L. (2019). <a href="https://doi.org/10.1016/j.dib.2018.11.126">Hotel booking demand datasets</a>. <i>Data in Brief</i>, 22, 41–49.</p>
+<p>Ramos, C. M. Q., Ashqar, R. I. y Contreiras, A. (2025). <a href="https://doi.org/10.1007/978-3-031-76809-5_12">Design of Dashboards for CRM Associated with Health and Wellbeing Tourism</a>. HCII 2024, LNCS 15376, 154–172. La secuencia adapta la pirámide de Freytag descrita en la figura 5.</p>
+<h3>Autoría y herramientas</h3><p>Trabajo académico individual. El estudiante formuló las preguntas de investigación y definió el enfoque, el hallazgo principal y el recorrido narrativo. ChatGPT brindó apoyo en la redacción de la discusión, la revisión del trabajo, el análisis de datos en R, así como en la implementación y las pruebas técnicas de la visualización.</p></section></main>
+<footer><div class="wrap"><strong>Universitat Oberta de Catalunya</strong> · Máster Universitario en Ciencia de Datos<br>Visualización de Datos — PEC 3 · Curso académico 2026–2027<br><span id="autor">Martín Baladrón Fernández</span> · Proyecto académico independiente. <a href="#inicio">Volver a la portada ↑</a></div></footer>
+</body></html>
