@@ -29,7 +29,6 @@ Si la consola ya está en visualizacion, usar `node .\tests\serve.cjs 8174`. Par
 - assets/vendor contiene [D3 7.9.0](https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js) y su [licencia ISC](assets/vendor/D3-LICENSE.txt), e [Inter variable Latin de Fontsource 5.2.5](https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.5/files/inter-latin-wght-normal.woff2) con [SIL OFL](assets/vendor/Inter-LICENSE.txt). Georgia en cursiva es una preferencia del sistema para una palabra de portada, sin distribuir su archivo.
 - tests contiene el servidor auxiliar y pruebas para Node. No se necesita Node, R, un servicio de datos ni compilación en el sitio publicado. Todas las rutas de recursos internos son relativas.
 
-La [página de marca de la UOC](https://www.uoc.edu/es/marca) sirve de referencia para los dos azules y la jerarquía editorial. No se ha comprobado una autorización específica para incluir el logotipo en una publicación pública estudiantil, por lo que la identificación es textual. La [ficha oficial de la titulación](https://www.uoc.edu/es/estudios/masters/master-universitario-data-science.html) respalda la denominación. El 18/12 se añadió el nombre indicado expresamente por el autor en cabecera y pie.
 
 ## Contrato de datos
 
@@ -71,9 +70,5 @@ La primera prueba solo necesita Node. La segunda requiere el servidor abierto, C
 
 Las pruebas de datos verifican totales por perfil, hotel, mes, estado y tramo, ingresos, denominadores, tamaños, nulos, curvas monótonas, umbrales, escenarios y líderes. En Chrome sin interfaz se probaron anchos de 320, 390, 768, 1024 y 1440 px, enlaces de capítulos, controles, restablecimientos, cambio de hotel, huecos, slider, teclado, menú, movimiento reducido, presentación con movimiento, consola y respuesta a una carga fallida simulada. Las capturas se escriben en revision_local, fuera del sitio. No se consideran probados los lectores de pantalla, Safari, Firefox, dispositivos físicos ni el entorno publicado.
 
-## Publicación futura, pendiente de aprobación
 
-1. Revisar autoría, metodología, permisos y contenido con el estudiante. Preparar un repositorio de publicación separado. Copiar solamente index.html, css, js, data y assets en su raíz, manteniendo las licencias. No subir la carpeta académica, documentos, RDS, CSV, capturas, tests, archivos personales ni microdatos.
-2. Cuando el estudiante lo autorice, subir ese contenido al repositorio seleccionado. En Settings → Pages, elegir Deploy from a branch, la rama de publicación y la carpeta raíz. Otra opción es colocar ese mismo contenido en /docs y seleccionar esa carpeta. [Guía de GitHub Pages](https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-3. Comprobar la URL final, los JSON, las licencias, las anclas, los dos DOI y los filtros en móvil y escritorio. No se ha creado un repositorio ni se han realizado commits o despliegues.
 
